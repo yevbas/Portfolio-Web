@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yevhen Basistyi — Senior iOS Engineer</title>
+<meta name="description" content="Yevhen Basistyi — Senior iOS Engineer with 6+ years building scalable, secure, high-performance mobile apps. Also offering App Store optimization & distribution consultancy.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#07080c;
+    --bg-alt:#0c0e15;
+    --surface:#12141d;
+    --surface-2:#171a25;
+    --border:rgba(255,255,255,0.08);
+    --border-strong:rgba(255,255,255,0.14);
+    --text:#f2f3f7;
+    --text-dim:#9ea3b4;
+    --text-dimmer:#6d7286;
+    --accent:#7c8cff;
+    --accent-2:#5eead4;
+    --accent-3:#ff8fab;
+    --grad: linear-gradient(120deg,#7c8cff 0%, #a78bfa 45%, #5eead4 100%);
+    --radius:20px;
+    --maxw:1120px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4,.brand{ font-family:'Space Grotesk','Inter',sans-serif; letter-spacing:-0.02em; }
+  a{ color:inherit; text-decoration:none; }
+  img{ max-width:100%; display:block; }
+  ::selection{ background:var(--accent); color:#0a0a0f; }
+
+  .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 28px; }
+
+  /* Background ambience */
+  .bg-noise{
+    position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-image:radial-gradient(rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size:26px 26px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%);
+  }
+  .blob{
+    position:fixed; border-radius:50%; filter:blur(90px); z-index:0; pointer-events:none;
+    opacity:0.35; will-change:transform;
+  }
+  .blob-1{ width:520px; height:520px; top:-160px; left:-120px; background:#5b3bff; animation:float1 22s ease-in-out infinite; }
+  .blob-2{ width:460px; height:460px; top:120px; right:-160px; background:#00c9a7; animation:float2 26s ease-in-out infinite; }
+  .blob-3{ width:420px; height:420px; bottom:-180px; left:30%; background:#ff5f9e; opacity:0.22; animation:float3 30s ease-in-out infinite; }
+  @keyframes float1{ 0%,100%{transform:translate(0,0) scale(1);} 50%{transform:translate(60px,80px) scale(1.1);} }
+  @keyframes float2{ 0%,100%{transform:translate(0,0) scale(1);} 50%{transform:translate(-70px,50px) scale(1.15);} }
+  @keyframes float3{ 0%,100%{transform:translate(0,0) scale(1);} 50%{transform:translate(40px,-60px) scale(1.05);} }
+
+  section, header, footer{ position:relative; z-index:1; }
+
+  /* Nav */
+  header.nav{
+    position:sticky; top:0; z-index:50;
+    backdrop-filter:blur(16px) saturate(140%);
+    background:rgba(7,8,12,0.6);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-inner{ display:flex; align-items:center; justify-content:space-between; padding:16px 28px; max-width:var(--maxw); margin:0 auto; }
+  .brand{ font-weight:700; font-size:17px; display:flex; align-items:center; gap:8px; }
+  .brand .dot{ width:8px; height:8px; border-radius:50%; background:var(--grad); box-shadow:0 0 12px var(--accent); }
+  nav.links{ display:flex; gap:32px; }
+  nav.links a{
+    font-size:14px; font-weight:500; color:var(--text-dim); position:relative; padding:4px 0;
+    transition:color .25s ease;
+  }
+  nav.links a::after{
+    content:''; position:absolute; left:0; bottom:-2px; width:0; height:1.5px;
+    background:var(--grad); transition:width .3s ease;
+  }
+  nav.links a:hover{ color:var(--text); }
+  nav.links a:hover::after{ width:100%; }
+  .nav-cta{
+    font-size:13px; font-weight:600; padding:9px 18px; border-radius:100px;
+    background:var(--text); color:#08090d; transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .nav-cta:hover{ transform:translateY(-1px); box-shadow:0 8px 24px rgba(124,140,255,0.35); }
+  .nav-toggle{ display:none; }
+
+  /* Hero */
+  .hero{ padding:100px 0 90px; }
+  .hero-grid{ display:grid; grid-template-columns:1.15fr 0.85fr; gap:56px; align-items:center; }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px; font-size:12.5px; font-weight:600;
+    color:var(--accent-2); text-transform:uppercase; letter-spacing:0.14em;
+    padding:7px 14px; border:1px solid var(--border-strong); border-radius:100px;
+    background:rgba(94,234,212,0.06);
+  }
+  .eyebrow .pulse{ width:7px; height:7px; border-radius:50%; background:var(--accent-2); box-shadow:0 0 0 rgba(94,234,212,0.6); animation:pulse 2s infinite; }
+  @keyframes pulse{
+    0%{ box-shadow:0 0 0 0 rgba(94,234,212,0.55);}
+    70%{ box-shadow:0 0 0 8px rgba(94,234,212,0);}
+    100%{ box-shadow:0 0 0 0 rgba(94,234,212,0);}
+  }
+  .hero h1{
+    font-size:clamp(38px,5.4vw,64px); font-weight:700; line-height:1.05; margin:22px 0 18px;
+  }
+  .hero h1 .grad-text{
+    background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent;
+    background-size:200% auto; animation:shine 6s linear infinite;
+  }
+  @keyframes shine{ to{ background-position:200% center; } }
+  .hero p.lead{ font-size:18px; line-height:1.65; color:var(--text-dim); max-width:520px; margin-bottom:34px; }
+  .hero-actions{ display:flex; gap:14px; flex-wrap:wrap; }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px; padding:13px 24px; border-radius:100px;
+    font-weight:600; font-size:14.5px; transition:all .25s ease; border:1px solid transparent;
+  }
+  .btn-primary{ background:var(--grad); color:#080910; }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 12px 30px rgba(124,140,255,0.35); }
+  .btn-ghost{ border-color:var(--border-strong); color:var(--text); }
+  .btn-ghost:hover{ background:var(--surface-2); border-color:var(--accent); transform:translateY(-2px); }
+
+  .hero-stats{ display:flex; gap:36px; margin-top:48px; flex-wrap:wrap; }
+  .stat b{ display:block; font-size:26px; font-family:'Space Grotesk',sans-serif; }
+  .stat span{ font-size:13px; color:var(--text-dimmer); }
+
+  .hero-photo-wrap{ position:relative; display:flex; justify-content:center; }
+  .blob-frame{
+    position:relative; width:100%; max-width:400px; aspect-ratio:1/1.05;
+    border-radius:44% 56% 62% 38% / 45% 42% 58% 55%;
+    overflow:hidden; border:1px solid var(--border-strong);
+    animation:morph 12s ease-in-out infinite;
+    box-shadow:0 30px 80px -20px rgba(90,60,255,0.45);
+  }
+  .blob-frame img{ width:100%; height:100%; object-fit:cover; object-position:50% 22%; }
+  .blob-frame::after{
+    content:''; position:absolute; inset:0; border-radius:inherit;
+    background:linear-gradient(160deg, rgba(124,140,255,0.18), transparent 40%, rgba(94,234,212,0.14));
+    mix-blend-mode:overlay;
+  }
+  @keyframes morph{
+    0%,100%{ border-radius:44% 56% 62% 38% / 45% 42% 58% 55%; }
+    50%{ border-radius:58% 42% 40% 60% / 55% 60% 40% 45%; }
+  }
+  .ring{
+    position:absolute; inset:-18px; border:1.5px dashed var(--border-strong); border-radius:50%;
+    animation:spin 40s linear infinite;
+  }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+  .badge-float{
+    position:absolute; bottom:6px; left:-10px; background:var(--surface); border:1px solid var(--border-strong);
+    border-radius:16px; padding:12px 16px; display:flex; align-items:center; gap:10px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.4); animation:bob 5s ease-in-out infinite;
+  }
+  @keyframes bob{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(-10px);} }
+  .badge-float .ico{ width:34px; height:34px; border-radius:10px; background:var(--grad); display:flex; align-items:center; justify-content:center; font-size:16px; }
+  .badge-float b{ font-size:13px; display:block; }
+  .badge-float span{ font-size:11px; color:var(--text-dimmer); }
+
+  /* Section shared */
+  .section{ padding:110px 0; border-top:1px solid var(--border); }
+  .section-head{ max-width:640px; margin-bottom:56px; }
+  .kicker{ font-size:12.5px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:var(--accent); }
+  .section-head h2{ font-size:clamp(28px,3.6vw,42px); margin:14px 0 12px; font-weight:700; }
+  .section-head p{ color:var(--text-dim); font-size:16px; line-height:1.7; }
+
+  .reveal{ opacity:0; transform:translateY(28px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* About */
+  .about-grid{ display:grid; grid-template-columns:1.3fr 1fr; gap:48px; align-items:start; }
+  .about-grid p{ color:var(--text-dim); font-size:16.5px; line-height:1.85; }
+  .about-grid p + p{ margin-top:16px; }
+  .fact-list{ display:flex; flex-direction:column; gap:0; border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; }
+  .fact{ display:flex; justify-content:space-between; padding:16px 20px; border-bottom:1px solid var(--border); font-size:14px; }
+  .fact:last-child{ border-bottom:none; }
+  .fact span:first-child{ color:var(--text-dimmer); }
+  .fact span:last-child{ font-weight:600; text-align:right; }
+
+  /* Experience timeline */
+  .timeline{ position:relative; padding-left:32px; }
+  .timeline::before{ content:''; position:absolute; left:6px; top:6px; bottom:6px; width:1.5px; background:linear-gradient(var(--accent), transparent 90%); opacity:0.35; }
+  .tl-item{ position:relative; padding-bottom:44px; }
+  .tl-item:last-child{ padding-bottom:0; }
+  .tl-dot{ position:absolute; left:-32px; top:4px; width:13px; height:13px; border-radius:50%; background:var(--bg); border:2px solid var(--accent); box-shadow:0 0 0 4px rgba(124,140,255,0.12); }
+  .tl-card{
+    background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:26px 28px;
+    transition:transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+  }
+  .tl-card:hover{ transform:translateY(-4px); border-color:var(--border-strong); box-shadow:0 20px 50px -20px rgba(0,0,0,0.6); }
+  .tl-top{ display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+  .tl-top h3{ font-size:18px; margin:0; }
+  .tl-top .company{ color:var(--accent-2); font-weight:600; font-size:13.5px; }
+  .tl-top .period{ font-size:12.5px; color:var(--text-dimmer); background:var(--surface-2); padding:4px 10px; border-radius:100px; white-space:nowrap; }
+  .tl-card ul{ margin:0; padding-left:18px; color:var(--text-dim); font-size:14.5px; line-height:1.75; }
+  .tl-card li{ margin-bottom:4px; }
+
+  /* Consultancy */
+  .consult-grid{ display:grid; grid-template-columns:0.9fr 1.1fr; gap:40px; align-items:stretch; }
+  .price-card{
+    background:linear-gradient(165deg, rgba(124,140,255,0.12), rgba(94,234,212,0.05));
+    border:1px solid var(--border-strong); border-radius:var(--radius); padding:36px 32px;
+    display:flex; flex-direction:column; justify-content:space-between; position:relative; overflow:hidden;
+  }
+  .price-card::before{
+    content:''; position:absolute; top:-40%; right:-40%; width:70%; height:70%; border-radius:50%;
+    background:var(--grad); opacity:0.15; filter:blur(40px);
+  }
+  .price-card h3{ font-size:16px; color:var(--text-dim); font-weight:600; margin:0 0 6px; }
+  .price-tag{ font-family:'Space Grotesk',sans-serif; font-size:52px; font-weight:700; margin:6px 0 4px; }
+  .price-tag span{ font-size:16px; color:var(--text-dimmer); font-weight:500; }
+  .price-card .desc{ color:var(--text-dim); font-size:14.5px; line-height:1.7; margin:14px 0 26px; }
+  .price-list{ list-style:none; padding:0; margin:0 0 30px; display:flex; flex-direction:column; gap:12px; }
+  .price-list li{ display:flex; gap:10px; font-size:14px; color:var(--text); align-items:flex-start; }
+  .price-list li .check{ color:var(--accent-2); flex-shrink:0; margin-top:1px; }
+
+  .service-grid{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  .service-card{
+    background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:24px;
+    transition:transform .3s ease, border-color .3s ease;
+  }
+  .service-card:hover{ transform:translateY(-4px); border-color:var(--accent); }
+  .service-card .ico{
+    width:42px; height:42px; border-radius:12px; display:flex; align-items:center; justify-content:center;
+    background:var(--surface-2); font-size:19px; margin-bottom:14px; border:1px solid var(--border);
+  }
+  .service-card h4{ font-size:15.5px; margin:0 0 8px; }
+  .service-card p{ font-size:13.5px; color:var(--text-dim); line-height:1.6; margin:0; }
+  .service-card.span-2{ grid-column:span 2; }
+  .service-card .tags{ display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
+  .service-card .tags span{ font-size:11.5px; background:var(--surface-2); border:1px solid var(--border); padding:4px 9px; border-radius:100px; color:var(--text-dim); }
+
+  /* Skills */
+  .skills-cloud{ display:flex; flex-wrap:wrap; gap:10px; }
+  .skill-pill{
+    font-size:13.5px; padding:9px 16px; border-radius:100px; border:1px solid var(--border);
+    background:var(--surface); color:var(--text-dim); transition:all .25s ease; cursor:default;
+  }
+  .skill-pill:hover{ border-color:var(--accent); color:var(--text); transform:translateY(-3px); background:var(--surface-2); }
+
+  /* Projects */
+  .projects-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  .project-card{
+    background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:26px;
+    display:flex; flex-direction:column; gap:14px; transition:transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+  }
+  .project-card:hover{ transform:translateY(-6px); border-color:var(--border-strong); box-shadow:0 24px 50px -20px rgba(0,0,0,0.6); }
+  .project-icon{ width:56px; height:56px; border-radius:14px; object-fit:cover; border:1px solid var(--border); }
+  .project-card h4{ font-size:16px; margin:0; }
+  .project-card p{ font-size:13.5px; color:var(--text-dim); line-height:1.6; margin:0; flex-grow:1; }
+  .project-link{ font-size:13px; font-weight:600; color:var(--accent-2); display:inline-flex; align-items:center; gap:6px; }
+  .project-link .arrow{ transition:transform .25s ease; }
+  .project-link:hover .arrow{ transform:translateX(4px); }
+
+  .placeholder-card{
+    border:1.5px dashed var(--border-strong); border-radius:18px; padding:26px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:10px;
+    color:var(--text-dimmer); min-height:220px; background:rgba(255,255,255,0.015);
+  }
+  .placeholder-card .ico-circle{
+    width:44px; height:44px; border-radius:50%; border:1.5px dashed var(--border-strong);
+    display:flex; align-items:center; justify-content:center; font-size:18px; margin-bottom:4px;
+  }
+  .placeholder-card b{ color:var(--text-dim); font-size:14px; font-weight:600; }
+  .placeholder-card span{ font-size:12.5px; max-width:220px; line-height:1.6; }
+
+  /* Contact / footer */
+  .contact-card{
+    background:linear-gradient(160deg, var(--surface), var(--surface-2));
+    border:1px solid var(--border-strong); border-radius:28px; padding:64px 56px;
+    text-align:center; position:relative; overflow:hidden;
+  }
+  .contact-card::before{
+    content:''; position:absolute; width:400px; height:400px; background:var(--grad); opacity:0.12;
+    filter:blur(80px); top:-150px; left:50%; transform:translateX(-50%); border-radius:50%;
+  }
+  .contact-card h2{ font-size:clamp(26px,3.6vw,40px); margin:0 0 14px; position:relative; }
+  .contact-card p{ color:var(--text-dim); font-size:16px; margin:0 0 32px; position:relative; }
+  .contact-actions{ display:flex; gap:14px; justify-content:center; flex-wrap:wrap; position:relative; }
+
+  footer{ padding:44px 0; }
+  .footer-inner{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; color:var(--text-dimmer); font-size:13px; }
+  .footer-social{ display:flex; gap:18px; }
+  .footer-social a{ color:var(--text-dim); transition:color .25s ease; }
+  .footer-social a:hover{ color:var(--accent-2); }
+
+  @media (max-width:860px){
+    nav.links{ display:none; }
+    .hero-grid{ grid-template-columns:1fr; }
+    .hero-photo-wrap{ order:-1; margin-bottom:20px; }
+    .blob-frame{ max-width:280px; }
+    .about-grid{ grid-template-columns:1fr; }
+    .consult-grid{ grid-template-columns:1fr; }
+    .service-grid{ grid-template-columns:1fr; }
+    .service-card.span-2{ grid-column:span 1; }
+    .projects-grid{ grid-template-columns:1fr; }
+    .contact-card{ padding:44px 24px; }
+    .section{ padding:80px 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-noise"></div>
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+<div class="blob blob-3"></div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="brand"><span class="dot"></span>Yevhen Basistyi</a>
+    <nav class="links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#consulting">Consulting</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+    </nav>
+    <a class="nav-cta" href="mailto:yevhen.basistyi@gmail.com">Get in touch</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><span class="pulse"></span>Open to opportunities &amp; consulting</span>
+        <h1>Building <span class="grad-text">exceptional iOS apps</span> that scale to millions.</h1>
+        <p class="lead">Senior iOS Engineer with 6+ years shipping scalable, secure, high‑performance apps in Swift &amp; SwiftUI — with deep experience across banking and beyond. Creator of 11 personal apps on the App Store.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="mailto:yevhen.basistyi@gmail.com">✉️ Contact me</a>
+          <a class="btn btn-ghost" href="https://github.com/yevbas" target="_blank" rel="noopener">View GitHub</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/yevhen-basistyi-9a01a121a" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>6+ yrs</b><span>iOS Engineering</span></div>
+          <div class="stat"><b>11</b><span>Apps on App Store</span></div>
+          <div class="stat"><b>4 yrs</b><span>Enterprise iOS @ Capco</span></div>
+          <div class="stat"><b>H‑1B</b><span>Ready to sponsor</span></div>
+        </div>
+      </div>
+
+      <div class="hero-photo-wrap">
+        <div style="position:relative;">
+          <div class="ring"></div>
+          <div class="blob-frame">
+            <img src="assets/profile.jpg" alt="Portrait of Yevhen Basistyi">
+          </div>
+          <div class="badge-float">
+            <div class="ico">📱</div>
+            <div>
+              <b>Swift, SwiftUI &amp; UIKit</b>
+              <span>Senior iOS Engineer</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">About</span>
+        <h2>Six+ years deep in Swift, security &amp; scale.</h2>
+      </div>
+      <div class="about-grid reveal">
+        <div>
+          <p>iOS Developer with over six years of hands-on experience building scalable, secure, and high-performance mobile applications. Strong expertise in Swift, SwiftUI, and UIKit, with a deep understanding of authentication, mobile security, and fintech app development.</p>
+          <p>Proven ability to lead features end-to-end, contribute to architectural decisions, and collaborate effectively in agile teams — with notable work on large-scale banking apps used by millions of users. Passionate about shipping quality code and continuously improving user experience.</p>
+          <p>Outside of client work, I design and ship my own products — 11 personal apps live on the App Store — giving me a rare end-to-end perspective spanning engineering, App Store optimization, and growth.</p>
+        </div>
+        <div class="fact-list">
+          <div class="fact"><span>Location</span><span>Poland</span></div>
+          <div class="fact"><span>Sponsorship</span><span>Ready for H‑1B</span></div>
+          <div class="fact"><span>Education</span><span>B.Sc. Computer Science — Adam Mickiewicz University</span></div>
+          <div class="fact"><span>Email</span><span>yevhen.basistyi@gmail.com</span></div>
+          <div class="fact"><span>Phone</span><span>+48 787 309 673</span></div>
+          <div class="fact"><span>GitHub</span><span>github.com/yevbas</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="section" id="experience">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Experience</span>
+        <h2>Where I've built things.</h2>
+        <p>A track record across fintech, banking, and consumer apps — from junior UIKit work to leading SwiftUI architecture on apps used by millions.</p>
+      </div>
+
+      <div class="timeline">
+        <div class="tl-item reveal">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <div class="tl-top">
+              <h3>Senior iOS Engineer</h3>
+              <span class="period">Jul 2026 — Present</span>
+            </div>
+            <div class="company" style="margin-bottom:12px; display:block;">Derayah Financial, Dubai, UAE</div>
+            <ul>
+              <li>Joined as Senior iOS Engineer, building native iOS experiences for a leading financial services platform.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tl-item reveal">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <div class="tl-top">
+              <h3>Senior iOS Engineer</h3>
+              <span class="period">Jul 2024 — Present</span>
+            </div>
+            <div class="company" style="margin-bottom:12px; display:block;">Capco, Warsaw, Poland</div>
+            <ul>
+              <li>Collaborated with clients to design and develop tailored iOS applications that met their unique business needs.</li>
+              <li>Built user-friendly interfaces and implemented efficient, scalable app architecture.</li>
+              <li>Worked with Apple Pay integration, SwiftUI, and modern iOS frameworks across client projects.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tl-item reveal">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <div class="tl-top">
+              <h3>iOS Engineer</h3>
+              <span class="period">Aug 2022 — Jul 2024</span>
+            </div>
+            <div class="company" style="margin-bottom:12px; display:block;">Capco, Warsaw, Poland</div>
+            <ul>
+              <li>Built and maintained native iOS applications using SwiftUI and UIKit for enterprise clients.</li>
+              <li>Contributed across the app lifecycle, from architecture and design through App Store release.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tl-item reveal">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <div class="tl-top">
+              <h3>Senior iOS Engineer</h3>
+              <span class="period">10 months</span>
+            </div>
+            <div class="company" style="margin-bottom:12px; display:block;">NatWest, UK</div>
+            <ul>
+              <li>Replacing legacy architecture with modern MVVM.</li>
+              <li>Built SwiftUI components using MVVM &amp; Coordinator architectures with Combine and RxSwift.</li>
+              <li>Unit testing, CocoaPods, and local pod architecture.</li>
+              <li>Conducted regular code reviews and collaborated with cross-functional teams.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tl-item reveal">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <div class="tl-top">
+              <h3>Senior iOS Engineer</h3>
+              <span class="period">3.5 years</span>
+            </div>
+            <div class="company" style="margin-bottom:12px; display:block;">Backbase, Poland</div>
+            <ul>
+              <li>Developed features for international banking apps — including Saudi and Qatari national banks, and NatWest — used by millions of users.</li>
+              <li>Built SwiftUI components using MVVM and Coordinator architectures with Combine and RxSwift.</li>
+              <li>Led implementation of wallet app extensions (UI and non-UI), universal linking, and remote configuration.</li>
+              <li>Wrote unit tests and managed app lifecycle using Fastlane, CocoaPods, and local pod architecture.</li>
+            </ul>
+            <div class="tags" style="margin-top:14px;">
+              <span style="font-size:11.5px; background:var(--surface-2); border:1px solid var(--border); padding:4px 9px; border-radius:100px; color:var(--text-dim);">Client: SNB Bank</span>
+              <span style="font-size:11.5px; background:var(--surface-2); border:1px solid var(--border); padding:4px 9px; border-radius:100px; color:var(--text-dim);">Client: SNB Mobile</span>
+              <span style="font-size:11.5px; background:var(--surface-2); border:1px solid var(--border); padding:4px 9px; border-radius:100px; color:var(--text-dim);">Client: Al Masraf</span>
+              <span style="font-size:11.5px; background:var(--surface-2); border:1px solid var(--border); padding:4px 9px; border-radius:100px; color:var(--text-dim);">Client: NatWest</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item reveal">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <div class="tl-top">
+              <h3>Middle iOS Engineer</h3>
+              <span class="period">1 year</span>
+            </div>
+            <div class="company" style="margin-bottom:12px; display:block;">Eventyr, Ukraine</div>
+            <ul>
+              <li>Contributed to a GPS-based rally app and banking &amp; food delivery apps.</li>
+              <li>Integrated Google Maps SDK, developed custom UIs, maintained robust architecture with MVVM and Router.</li>
+              <li>Used RxSwift, SnapKit, and Resolver to build and maintain complex UI flows.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tl-item reveal">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <div class="tl-top">
+              <h3>Junior iOS Engineer</h3>
+              <span class="period">6 months</span>
+            </div>
+            <div class="company" style="margin-bottom:12px; display:block;">Peaks Circle Software, Ukraine</div>
+            <ul>
+              <li>Maintained and extended a custom audio player app.</li>
+              <li>Designed and built a fully custom keyboard extension for a banking app — layout and input logic from scratch using UIKit.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tl-item reveal">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <div class="tl-top">
+              <h3>Junior iOS Developer</h3>
+              <span class="period">6 months</span>
+            </div>
+            <div class="company" style="margin-bottom:12px; display:block;">Nutis, Ukraine</div>
+            <ul>
+              <li>Built native UI for a fitness tracking startup app using UIKit and RESTful APIs.</li>
+              <li>Worked on core features including user tracking, progress reporting, and data syncing.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONSULTING -->
+  <section class="section" id="consulting">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Consulting</span>
+        <h2>App Store optimization &amp; distribution consultancy.</h2>
+        <p>Beyond engineering, I help app owners grow visibility and installs — from Apple Search Ads campaigns to full ASO overhauls. Practical, execution-focused guidance from someone who ships and markets apps daily.</p>
+      </div>
+
+      <div class="consult-grid reveal">
+        <div class="price-card">
+          <div>
+            <h3>Hourly consulting rate</h3>
+            <div class="price-tag">$75<span>/ hour</span></div>
+            <p class="desc">Flexible, project-based or ongoing consulting for indie developers, startups, and product teams looking to improve App Store performance.</p>
+            <ul class="price-list">
+              <li><span class="check">✓</span> Apple Search Ads strategy &amp; campaign setup</li>
+              <li><span class="check">✓</span> Marketing channel planning &amp; growth advice</li>
+              <li><span class="check">✓</span> Full ASO audits — keywords, metadata &amp; creatives</li>
+              <li><span class="check">✓</span> Ongoing optimization &amp; performance reviews</li>
+            </ul>
+          </div>
+          <a class="btn btn-primary" href="mailto:yevhen.basistyi@gmail.com?subject=App%20Store%20Consulting%20Inquiry" style="justify-content:center;">Book a session</a>
+        </div>
+
+        <div class="service-grid">
+          <div class="service-card">
+            <div class="ico">🎯</div>
+            <h4>Apple Search Ads</h4>
+            <p>Campaign structure, keyword bidding, and budget strategy to drive high-intent installs efficiently.</p>
+          </div>
+          <div class="service-card">
+            <div class="ico">📡</div>
+            <h4>Marketing Channels</h4>
+            <p>Guidance on selecting and prioritizing acquisition channels that fit your app's audience and budget.</p>
+          </div>
+          <div class="service-card span-2">
+            <div class="ico">🔍</div>
+            <h4>App Store Optimization (ASO)</h4>
+            <p>End-to-end optimization of your App Store presence to improve discoverability and conversion.</p>
+            <div class="tags">
+              <span>Keyword research</span>
+              <span>Title &amp; subtitle</span>
+              <span>Screenshot design</span>
+              <span>Conversion rate</span>
+              <span>Competitor analysis</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="section" id="skills">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Skills</span>
+        <h2>Tools &amp; technologies I work with.</h2>
+      </div>
+      <div class="skills-cloud reveal">
+        <span class="skill-pill">Swift</span>
+        <span class="skill-pill">Objective-C</span>
+        <span class="skill-pill">SwiftUI</span>
+        <span class="skill-pill">UIKit</span>
+        <span class="skill-pill">Combine</span>
+        <span class="skill-pill">CoreData</span>
+        <span class="skill-pill">RxSwift</span>
+        <span class="skill-pill">GraphQL</span>
+        <span class="skill-pill">REST APIs</span>
+        <span class="skill-pill">MVVM</span>
+        <span class="skill-pill">VIPER</span>
+        <span class="skill-pill">Coordinator</span>
+        <span class="skill-pill">Clean Architecture</span>
+        <span class="skill-pill">Dependency Injection</span>
+        <span class="skill-pill">Modular Design</span>
+        <span class="skill-pill">App Extensions</span>
+        <span class="skill-pill">Wallet Integration</span>
+        <span class="skill-pill">Deep Linking</span>
+        <span class="skill-pill">Universal Links</span>
+        <span class="skill-pill">Background Modes</span>
+        <span class="skill-pill">APNs</span>
+        <span class="skill-pill">StoreKit</span>
+        <span class="skill-pill">RevenueCat</span>
+        <span class="skill-pill">Secure Enclave</span>
+        <span class="skill-pill">Face ID / Touch ID</span>
+        <span class="skill-pill">Accessibility</span>
+        <span class="skill-pill">Localization</span>
+        <span class="skill-pill">Keychain</span>
+        <span class="skill-pill">Unit / UI / Snapshot Testing</span>
+        <span class="skill-pill">Instruments</span>
+        <span class="skill-pill">Fastlane</span>
+        <span class="skill-pill">TestFlight</span>
+        <span class="skill-pill">App Store Connect</span>
+        <span class="skill-pill">CocoaPods</span>
+        <span class="skill-pill">Swift Package Manager</span>
+        <span class="skill-pill">Git</span>
+        <span class="skill-pill">Agile / Scrum</span>
+        <span class="skill-pill">Apple Pay</span>
+        <span class="skill-pill">Swift Concurrency (async/await)</span>
+        <span class="skill-pill">URLSession &amp; Networking</span>
+        <span class="skill-pill">Codable / JSON</span>
+        <span class="skill-pill">MapKit / Google Maps SDK</span>
+        <span class="skill-pill">SnapKit</span>
+        <span class="skill-pill">Resolver (DI)</span>
+        <span class="skill-pill">Router Pattern</span>
+        <span class="skill-pill">Custom Keyboard Extensions</span>
+        <span class="skill-pill">Widget Extensions</span>
+        <span class="skill-pill">CI/CD (Bitrise, GitHub Actions)</span>
+        <span class="skill-pill">Xcode Cloud</span>
+        <span class="skill-pill">Code Signing &amp; Provisioning</span>
+        <span class="skill-pill">Crash Reporting (Crashlytics)</span>
+        <span class="skill-pill">Performance Optimization</span>
+        <span class="skill-pill">Push Notifications (Rich &amp; Silent)</span>
+        <span class="skill-pill">Realm</span>
+        <span class="skill-pill">Design Systems</span>
+        <span class="skill-pill">Mentoring &amp; Code Reviews</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section" id="projects">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Projects</span>
+        <h2>Apps on the App Store.</h2>
+        <p>11 personal apps shipped end-to-end — design, engineering, and ASO. Full showcase coming soon; search “Yevhen Basistyi” on the App Store to explore them today.</p>
+      </div>
+
+      <div class="projects-grid reveal" id="projects-grid">
+        <!-- To add a project, insert a card like this above the placeholder cards:
+        <div class="project-card">
+          <img class="project-icon" src="assets/app-icon.png" alt="App name icon">
+          <h4>App Name</h4>
+          <p>Short one/two line description of what the app does.</p>
+          <a class="project-link" href="https://apps.apple.com/..." target="_blank" rel="noopener">View on App Store <span class="arrow">→</span></a>
+        </div>
+        -->
+        <div class="placeholder-card">
+          <div class="ico-circle">＋</div>
+          <b>App showcase coming soon</b>
+          <span>This spot is reserved for an upcoming App Store project.</span>
+        </div>
+        <div class="placeholder-card">
+          <div class="ico-circle">＋</div>
+          <b>App showcase coming soon</b>
+          <span>This spot is reserved for an upcoming App Store project.</span>
+        </div>
+        <div class="placeholder-card">
+          <div class="ico-circle">＋</div>
+          <b>App showcase coming soon</b>
+          <span>This spot is reserved for an upcoming App Store project.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <div class="wrap">
+      <div class="contact-card reveal">
+        <h2>Let's build something great.</h2>
+        <p>Available for senior iOS engineering roles and App Store growth consulting.</p>
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="mailto:yevhen.basistyi@gmail.com">✉️ yevhen.basistyi@gmail.com</a>
+          <a class="btn btn-ghost" href="tel:+48787309673">📞 +48 787 309 673</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>© <span id="year"></span> Yevhen Basistyi. All rights reserved.</span>
+    <div class="footer-social">
+      <a href="https://github.com/yevbas" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/yevhen-basistyi-9a01a121a" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:yevhen.basistyi@gmail.com">Email</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('in');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
